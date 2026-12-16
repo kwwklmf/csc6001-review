@@ -1,0 +1,113 @@
+html {scroll-padding-top:.25rem}
+:root {--ink:#000;--muted:#454545}
+header {position:static}
+.bar,.reader {width:calc(100% - .5rem)}
+.bar {gap:.28rem;min-height:1.75rem;flex-wrap:wrap}
+.brand svg {width:1rem;height:1rem}
+.brand span,.sub,.choices span,.count,.gridhead span:not(:first-child),.choices b,.lecno span {display:none}
+.bar nav {flex:1;justify-content:space-evenly;gap:.28rem;min-height:1.75rem}
+.bar a {font-size:.72rem;min-height:1.75rem}
+.reader {padding:.25rem 0 1.5rem;font-size:.675rem;line-height:1.25}
+h1 {font-size:1.05rem;line-height:1.2;margin-bottom:.35rem;overflow-wrap:anywhere}
+h2,.steps h2 {font-size:.99rem;margin:.85rem 0 .28rem;padding-top:.32rem;border-top-width:1px}
+.steps h2 {font-size:.81rem}
+h3 {font-size:.78rem;margin:.52rem 0 .16rem;line-height:1.3}
+p,.proof p,.question {margin:.19rem 0}
+.kicker,.meta {font-size:.65rem;margin:.08rem 0 .26rem;letter-spacing:0}
+.intro {font-size:.65rem;margin:.18rem 0 .42rem}
+.home .intro {display:none}
+.home .choices {grid-template-columns:repeat(2,minmax(0,1fr))}
+.home .choices a {padding:.25rem .05rem}
+.choices,.local,.jump,.parts,.search {gap:.25rem;margin:.35rem 0}
+.choices a,.choices .primary {flex:1;justify-content:center;padding:.25rem .05rem;min-height:1.75rem;border-radius:.2rem}
+.lecture-row,.gridhead {grid-template-columns:100%}
+.gridhead {font-size:.65rem;padding:.17rem 0}
+.lecture-title {font-size:.71rem;min-height:1.9rem}
+.lecno {font-size:.665rem;flex-basis:2.55em}
+.lecno:before {content:"L"}
+.lecture-title .arrow {padding:0 .15rem}
+.extras {gap:0 .5rem;margin-top:.25rem}
+.extras a,.up a,.turn a,.parts a,.local a,.jump a,.rel a,.all,.links a,.topic,.row {min-height:1.65rem}
+.local a,.parts a,.jump a {font-size:.675rem;min-width:1.7rem;padding:.1rem .22rem;gap:.16rem}
+.hint summary,.toc summary,.proof summary {padding:.4rem 0}
+.toc {margin:.15rem 0}
+.links {grid-template-columns:minmax(0,1fr)}
+article,article+article {padding:.01rem 0 0}
+.proof {margin:.18rem 0;border-left-width:1px;padding-left:.28rem}
+.proof summary {padding:.25rem 0}
+.up {font-size:.65rem;gap:.85rem}
+.topic,.row {font-size:.675rem;line-height:1.32;padding:.35rem 0}
+.topic {grid-template-columns:4em 1fr}
+.topic span {font-size:.592rem}
+.row {grid-template-columns:1.5em 1fr .75em;gap:.15rem}
+.row small {display:none}
+.search input,.search select {width:100%;flex:1 1 100%;min-height:1.75rem}
+.numbers {grid-template-columns:repeat(5,1fr)}
+.exercises article,.exercises article+article {padding:.42rem 0 .24rem}
+.exercises .steps h3 {font-size:.81rem;padding-top:.3rem}
+.exercises .up {margin-top:.28rem}
+.exercises .up a:first-child {flex-basis:100%}
+.exercises .lead,.exam .lead {gap:.35em}
+.exercises .intro,.exam .intro {display:none}
+#toggle-answers {font-size:1em;min-height:1.7rem;padding:.12em 0}
+.prompt {margin:.35em 0 .45em;padding-left:.28rem;border-width:1px}
+.prompt p,.answer p,.prompt ul {margin:.23em 0}
+.exam .local {display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.exam .local a {padding:.1em;gap:.3em}
+.exam .steps h3 {font-size:1.15em;margin:.35em 0}
+.exam .steps,.exam .steps + .steps {padding:.22em 0}
+.exam article h2 {font-size:1.28em;margin:.4em 0 .2em;padding-top:.3em}
+.exam .answer,.exam .up,.exam .parts {margin:.32em 0}
+.exam .correction {padding:.3em .4em}
+.exam .parts a {padding:.1em;min-width:1.65rem}
+.exam .part-intro {margin-top:.65em;padding-top:.4em}
+ol {margin:.3rem 0;padding-left:1.1rem}
+li {padding-left:0}
+li+li {margin-top:.22rem}
+.rel,.turn {margin-top:.52rem}
+p:has(> math[display="block"]:only-child),p:has(> .wrapped-display:only-child) {padding:.13rem .1rem}
+math[display="block"] {margin:.08rem auto}
+.wrapped-display .math-line {line-height:1.32}
+
+.bar nav {gap:.2rem}
+.bar,.reader {width:min(48rem,calc(100% - .5rem))}
+.bar a {font-size:.675rem}
+.brand {gap:0}
+.bar {gap:.25rem}
+.bar nav {justify-content:space-between}
+.lecture-title,.lecno {min-width:0}
+.lecture-title {font-size:.675rem}
+.lecture-title .arrow {font-size:1rem}
+.lecture-title span:not(.arrow) {flex:1}
+.lecno {flex-shrink:0}
+.links {margin:.3rem 0}
+.links a {padding:.28em 0;line-height:1.33}
+.kicker,.micro,.toolbar,.meta {font-size:.625rem}
+.toolbar {gap:.1em}
+.quick,.exjump {margin:.35rem 0;gap:.18rem}
+.quick input,.quick button,.all,#clear {min-height:1.7rem}
+.exjump a {font-size:.65rem;min-width:1.7rem;padding:.16rem .24rem}
+pre {padding:.36em;margin:.35em 0;border-left-width:1px}
+pre,code {font-size:.96em;line-height:1.34}
+pre code {font-size:1em}
+.up,.exercises .up {gap:0 .62em}
+.exercises .up a:first-child {flex-basis:auto}
+.exercises h2 {font-size:.79rem}
+.en {font-size:.91em}
+.topic {grid-template-columns:4.8em minmax(0,1fr);gap:.32em}
+.search #clear {padding:.2rem .4rem}
+.search select {flex:1 1 55%}
+.proof summary span {font-size:.84em}
+th,td {padding:.2em .1em}
+ul {margin:.25rem 0;padding-left:1rem}
+ol {padding-left:1.1rem}
+.notice,.correction {padding:.26em .4em}
+#scope {margin-top:.6rem}
+
+
+.picker {display:block;max-width:100%;min-width:0;width:100%;border:1px solid #a1b6b0;border-radius:.25rem;background:white;padding:.28em;min-height:1.8rem;margin:.28rem 0;font:inherit}
+.quick,.numbers-menu {display:none}
+.shortcuts {display:flex;gap:.22rem}
+.shortcuts a {min-width:1.6rem}
+article h2 {line-height:1.3}
+

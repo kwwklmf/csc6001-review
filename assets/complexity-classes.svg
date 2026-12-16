@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="258" viewBox="0 0 680 258" role="img" aria-labelledby="title desc">
+  <title id="title">P 不等于 NP 时的复杂度类</title>
+  <desc id="desc">左椭圆表示 NP，右椭圆表示 NP-hard，交集为 NP-complete。P 是完全位于左侧非交集部分的小椭圆。</desc>
+  <rect width="680" height="258" fill="white"/>
+  <defs><clipPath id="np"><ellipse cx="233" cy="129" rx="209" ry="112"/></clipPath></defs>
+  <ellipse cx="233" cy="129" rx="209" ry="112" fill="#e8f3f8"/>
+  <ellipse cx="447" cy="129" rx="209" ry="112" fill="#f9efdb"/>
+  <ellipse cx="447" cy="129" rx="209" ry="112" clip-path="url(#np)" fill="#d1e6d8"/>
+  <ellipse cx="233" cy="129" rx="209" ry="112" fill="none" stroke="#326783" stroke-width="2.5"/>
+  <ellipse cx="447" cy="129" rx="209" ry="112" fill="none" stroke="#846231" stroke-width="2.5"/>
+  <ellipse cx="136" cy="151" rx="57" ry="35" fill="white" stroke="#326783" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="21" font-weight="600" fill="#172f3d" text-anchor="middle">
+    <text x="143" y="88">NP</text>
+    <text x="136" y="159">P</text>
+    <text x="340" y="137">NP-complete</text>
+    <text x="534" y="137">NP-hard</text>
+  </g>
+</svg>

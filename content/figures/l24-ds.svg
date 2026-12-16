@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-21 -21 142 151" width="142" font-family="Arial,sans-serif" font-size="17" text-anchor="middle">
+<defs><marker id="arrow0" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path fill="#344440" d="M0 0L8 4L0 8Z"/></marker></defs>
+<defs><marker id="arrow1" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path fill="#b12d26" d="M0 0L8 4L0 8Z"/></marker></defs>
+<line x1="50.0" y1="15.0" x2="50.0" y2="36.0" stroke="#344440" stroke-width="2"/>
+<line x1="40.2" y1="62.4" x2="9.8" y2="97.6" stroke="#344440" stroke-width="2"/>
+<line x1="59.8" y1="62.4" x2="90.2" y2="97.6" stroke="#344440" stroke-width="2"/>
+<line x1="15.0" y1="109.0" x2="85.0" y2="109.0" stroke="#344440" stroke-width="2"/>
+<circle cx="50" cy="0" r="14" fill="#eff9f4" stroke="#126147" stroke-width="1.5"/><text x="50" y="6" fill="#113e2f" font-weight="bold">A</text>
+<circle cx="50" cy="51" r="14" fill="#eff9f4" stroke="#126147" stroke-width="1.5"/><text x="50" y="57" fill="#113e2f" font-weight="bold">B</text>
+<circle cx="0" cy="109" r="14" fill="#eff9f4" stroke="#126147" stroke-width="1.5"/><text x="0" y="115" fill="#113e2f" font-weight="bold">C</text>
+<circle cx="100" cy="109" r="14" fill="#eff9f4" stroke="#126147" stroke-width="1.5"/><text x="100" y="115" fill="#113e2f" font-weight="bold">D</text>
+</svg>

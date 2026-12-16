@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 358 170" width="520" role="img" aria-label="Directed flow network">
+<defs><marker id="a" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7Z" fill="#174538"/></marker></defs>
+<g fill="none" stroke="#174538" stroke-width="1.5" marker-end="url(#a)"><path d="M32 77L85 36"/><path d="M32 93L85 134"/><path d="M117 26H241"/><path d="M117 144H241"/><path d="M113 36L245 134"/><path d="M113 134L245 36"/><path d="M271 36L324 77"/><path d="M271 134L324 93"/></g>
+<g fill="white" stroke="#174538" stroke-width="1.5"><circle cx="19" cy="85" r="16"/><circle cx="100" cy="26" r="16"/><circle cx="100" cy="144" r="16"/><circle cx="258" cy="26" r="16"/><circle cx="258" cy="144" r="16"/><circle cx="339" cy="85" r="16"/></g>
+<g fill="#112a21" font-family="Arial,sans-serif" text-anchor="middle" font-size="19"><text x="19" y="92">S</text><text x="100" y="33">A</text><text x="100" y="151">B</text><text x="258" y="33">C</text><text x="258" y="151">D</text><text x="339" y="92">T</text>
+<text x="49" y="48">7</text><text x="49" y="134">6</text><text x="179" y="20">4</text><text x="179" y="165">3</text><text x="152" y="56">2</text><text x="152" y="129">2</text><text x="309" y="48">9</text><text x="309" y="134">5</text></g></svg>

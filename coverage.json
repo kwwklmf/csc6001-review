@@ -1,0 +1,206 @@
+{
+  "lectures": {
+    "1": {
+      "title": "算法导论与整数乘法",
+      "entries": 5,
+      "proofs": 3,
+      "opened": 0,
+      "algorithms": 3,
+      "pages": 40
+    },
+    "2": {
+      "title": "渐近记号与复杂度",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 3,
+      "algorithms": 1,
+      "pages": 32
+    },
+    "3": {
+      "title": "分治法与最大子数组",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 1,
+      "algorithms": 2,
+      "pages": 32
+    },
+    "4": {
+      "title": "递推关系与主定理",
+      "entries": 8,
+      "proofs": 8,
+      "opened": 5,
+      "algorithms": 0,
+      "pages": 32
+    },
+    "5": {
+      "title": "动态规划与最长公共子序列",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 0,
+      "algorithms": 2,
+      "pages": 50
+    },
+    "6": {
+      "title": "动态规划与背包问题",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 0,
+      "algorithms": 3,
+      "pages": 31
+    },
+    "7": {
+      "title": "贪心算法、活动选择与调度",
+      "entries": 7,
+      "proofs": 7,
+      "opened": 1,
+      "algorithms": 2,
+      "pages": 34
+    },
+    "8": {
+      "title": "贪心算法与哈夫曼编码",
+      "entries": 8,
+      "proofs": 8,
+      "opened": 3,
+      "algorithms": 1,
+      "pages": 40
+    },
+    "9": {
+      "title": "最近点对、最长递增子序列与换硬币",
+      "entries": 8,
+      "proofs": 8,
+      "opened": 2,
+      "algorithms": 2,
+      "pages": 19
+    },
+    "11": {
+      "title": "摊还分析",
+      "entries": 8,
+      "proofs": 7,
+      "opened": 0,
+      "algorithms": 3,
+      "pages": 34
+    },
+    "12": {
+      "title": "P、NP 与 NP 完全性",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 1,
+      "algorithms": 3,
+      "pages": 44
+    },
+    "13": {
+      "title": "多项式时间归约",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 3,
+      "algorithms": 3,
+      "pages": 34
+    },
+    "14": {
+      "title": "NP 完全性证明",
+      "entries": 10,
+      "proofs": 9,
+      "opened": 4,
+      "algorithms": 7,
+      "pages": 29
+    },
+    "15": {
+      "title": "近似算法",
+      "entries": 10,
+      "proofs": 9,
+      "opened": 0,
+      "algorithms": 5,
+      "pages": 27
+    },
+    "16": {
+      "title": "随机算法与概率界",
+      "entries": 11,
+      "proofs": 11,
+      "opened": 5,
+      "algorithms": 3,
+      "pages": 32
+    },
+    "17": {
+      "title": "复杂度分析综合练习",
+      "entries": 4,
+      "proofs": 4,
+      "opened": 0,
+      "algorithms": 3,
+      "pages": 6
+    },
+    "19": {
+      "title": "字符串匹配与比对",
+      "entries": 9,
+      "proofs": 8,
+      "opened": 0,
+      "algorithms": 6,
+      "pages": 45
+    },
+    "20": {
+      "title": "字典树与后缀树",
+      "entries": 14,
+      "proofs": 14,
+      "opened": 0,
+      "algorithms": 6,
+      "pages": 29
+    },
+    "21": {
+      "title": "并查集与最小生成树",
+      "entries": 13,
+      "proofs": 12,
+      "opened": 2,
+      "algorithms": 6,
+      "pages": 29
+    },
+    "22": {
+      "title": "全局最小割与随机收缩",
+      "entries": 7,
+      "proofs": 7,
+      "opened": 1,
+      "algorithms": 1,
+      "pages": 30
+    },
+    "23": {
+      "title": "最大流与最小割",
+      "entries": 12,
+      "proofs": 11,
+      "opened": 3,
+      "algorithms": 1,
+      "pages": 43
+    },
+    "24": {
+      "title": "最稠密子图发现",
+      "entries": 16,
+      "proofs": 16,
+      "opened": 8,
+      "algorithms": 3,
+      "pages": 33
+    },
+    "25": {
+      "title": "资格考试选题",
+      "entries": 6,
+      "proofs": 6,
+      "opened": 0,
+      "algorithms": 5,
+      "pages": 7
+    }
+  },
+  "pages": 732,
+  "topics": 210,
+  "proofs": 196,
+  "defaultOpen": 42,
+  "exercises": {
+    "exercises": 93,
+    "class": 76,
+    "drill": 120,
+    "classic": 51,
+    "mock-a": 6,
+    "mock-b": 7,
+    "mock-c": 8,
+    "mock-quiz": 5
+  },
+  "finalParts": 17,
+  "files": 33,
+  "search": 517,
+  "math": 8061
+}

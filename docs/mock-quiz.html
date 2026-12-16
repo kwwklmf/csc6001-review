@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="color-scheme" content="only light"><meta name="robots" content="noindex,noarchive">
+<title>Quiz 1 模拟 · CSC6001</title>
+<link rel="stylesheet" href="reader.css">
+<link id="compact" rel="stylesheet" href="compact.css" media="screen and (max-width: 360px)">
+<script>if(new URLSearchParams(location.search).get('view')==='compact')document.getElementById('compact').media='screen'</script>
+<script src="reader.js" defer></script></head>
+<body class="exercises" id="top"><header><div class="bar"><a class="brand" href="index.html" aria-label="算法分析总目录"><svg width="28" height="25" viewBox="0 0 28 25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 6v4L5 16M14 10l9 6"/><circle cx="5" cy="19" r="3.5"/><circle cx="23" cy="19" r="3.5"/><circle fill="currentColor" cx="14" cy="4" r="3"/></g></svg><span>CSC6001</span></a><nav aria-label="主要导航"><a href="index.html">总目录</a><a href="topics.html">知识点</a><a href="exercises.html">习题</a><a href="final-2022.html">真题</a></nav></div></header>
+<main class="reader"><div class="lead"><h1>Quiz 1 模拟</h1><span class="intro">自编练习 · 5 题</span><button id="toggle-answers" type="button" hidden>隐藏解答</button></div><p class="micro">自编复习材料 · 题目与解析均来自配套练习稿，分值仅供自测。<a href="exercises.html" class="">回课堂与作业</a></p><nav class="jump exjump" aria-label="题号跳转"><a href="#quiz1-q1" class="">Quiz1 Q1</a><a href="#quiz1-q2" class="">Quiz1 Q2</a><a href="#quiz1-q3" class="">Quiz1 Q3</a><a href="#quiz1-q4" class="">Quiz1 Q4</a><a href="#quiz1-q5" class="">Quiz1 Q5</a></nav><div class="common"><p>这是根据 Lecture 1–9 和两份作业设计的练习，不是真题，也不预测正式试卷结构。总分 100。所有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">log</mi></semantics></math> 默认以 2 为底，数组从 1 开始。常数规模递推基础成本为正的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>；Q2 的原始基础区间为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>16</mn></mrow></semantics></math>。对需要换元的题，允许实数规模，不用处理舍入。</p>
+<p>请用纸笔独立完成，计时 75 分钟。只要题目需要，必须写正确性与复杂度；不要先看解析文件。</p></div><article id="quiz1-q1"><h2><span class="num">Quiz1 Q1</span>　渐近分析与合并成本（10 分，建议 7 分钟）</h2><div class="micro">自编题 · <a href="lecture-2.html" class="">L2</a></div><div class="prompt"><p>(a) 每小题给紧确 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Θ</mi></semantics></math> 阶，并用一句话解释（各 2 分）：</p>
+<ol>
+<li><p>求下式的紧确阶：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></munderover><munderover><mo>∑</mo><mrow><mi>j</mi><mo>=</mo><mi>i</mi></mrow><mi>n</mi></munderover><mn>1</mn><mi>.</mi></mrow></semantics></math></p></li>
+<li><p>求下式的紧确阶：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo>+</mo><msup><mi>n</mi><mn>1.01</mn></msup><mi>.</mi></mrow></semantics></math></p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi></semantics></math> 从 1 开始不断翻倍，直到大于 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi></semantics></math>；每轮执行 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi></semantics></math> 次常数操作，求总时间。</p></li>
+</ol>
+<p>(b) 最近点对算法每次递归将点集等分，合并时重新将条带内的点按 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi></semantics></math> 排序，然后每个点检查至多 7 个后继。写出最坏递推式及紧确阶，并说明要怎样改进到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>（4 分）。</p></div><div class="answer"><strong class="answer-label">配套解析 · 自编</strong><p>(a)</p>
+<ol>
+<li>n(n+1)/2=Θ(n²)。（结果 1 分，求和依据 1 分）</li>
+<li>Θ(n^1.01)，因为 (log n)²=o(n^0.01)。（各 1 分）</li>
+<li>Θ(n)，1+2+4+…+2^⌊log n⌋ 是几何级数。（各 1 分）</li>
+</ol>
+<p>(b) T(n)=2T(n/2)+Θ(n log n)，紧界 Θ(n(log n)²)。第 i 层合并成本 Θ(n(log n−i))，Θ(log n) 层相加。预先排序并在递归中线性划分/合并 y 序，合并变 Θ(n)，得到 Θ(n log n)。（递推、结果、原因/改进合计 4 分）</p></div><nav class="up"><a href="lecture-2.html" class="">回本讲</a><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></article><article id="quiz1-q2"><h2><span class="num">Quiz1 Q2</span>　递推式与证明（25 分，建议 18 分钟）</h2><div class="micro">自编题 · <a href="lecture-4.html" class="">L4</a></div><div class="prompt"><p>只允许直接使用作业 1 给出的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi mathvariant="normal">Θ</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mi>d</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 版本 Master Theorem。</p>
+<p>(a) 给紧界、每层成本及叶子贡献（7 分）：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><msqrt><mi>n</mi></msqrt><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>.</mi></mrow></semantics></math></p>
+<p>(b) 给换元、换元后递推式、结果及代回（6 分）：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>3</mn><mi>T</mi><mo stretchy="false" form="prefix">(</mo><msqrt><mi>n</mi></msqrt><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mi>.</mi></mrow></semantics></math></p>
+<p>(c) 给能消去参数中的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow></semantics></math> 的换元并求阶（4 分）：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo>+</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mi>.</mi></mrow></semantics></math></p>
+<p>(d) 考虑递推式：</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mi>T</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>n</mi><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>T</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>n</mi><mi>.</mi></mrow></semantics></math></p>
+<p>用归纳假设</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>C</mi><mi>m</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>m</mi><mo>+</mo><mi>D</mi><mi>m</mi></mrow></semantics></math></p>
+<p>验证 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>，明确常数条件和基础情况；再简述 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Ω</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>（8 分）。</p></div><div class="answer"><strong class="answer-label">配套解析 · 自编</strong><p>(a) 第 i 层：2<sup>i√(n/4</sup>i)log(n/4^i)=√n(log n−2i)。内部层数 H=Θ(log n)，等差和 Θ((log n)²)，内部成本 Θ(√n(log n)²)。叶子数 2^H=Θ(√n)，总基础成本 Θ(√n)。答案 Θ(√n(log n)²)。</p>
+<p>评分：不直接误用课堂 Master 1 分，层成本 2 分，求和 2 分，叶子 1 分，结果 1 分。</p>
+<p>(b) n=2<sup>m，S(m)=T(2</sup>m)。√(2<sup>m)=2</sup>(m/2)，所以 S(m)=3S(m/2)+m²。a=3&lt;2²=4，得到 Θ(m²)，代回得 Θ((log n)²)。</p>
+<p>评分：定义换元 1 分，正确变换参数 2 分，比较 1 分，换元后结果 1 分，代回 1 分。写 S(√m) 即使最后阶对，也不能算推导正确。</p>
+<p>(c) S(m)=T(m+2)，得 S(m)=2S(m/2)+m+2=2S(m/2)+Θ(m)，故 Θ(m log m)，T(n)=Θ(n log n)。</p>
+<p>评分：换元 1 分，递推 1 分，解阶 1 分，代回 1 分。</p>
+<p>(d) 假设对子问题 m 有 T(m)≤Cm log₂m+Dm，代入得</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>C</mi><mi>n</mi><msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn></msub><mi>n</mi><mo>+</mo><mi>D</mi><mi>n</mi><mo>+</mo><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mn>3</mn><mi>C</mi><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>选 C≥2/3；因 1≤n≤16 时 T(n)=1，可选 D≥1 覆盖基础区间。所有递归子问题更小，按递归高度归纳，上界成立。</p>
+<p>下界：最短分支每次 /4，在基础阈值 16 前至少 Θ(log n) 个完整层；每个完整层的规模总和 n、成本 n，所以 Ω(n log n)。结合得 Θ(n log n)。</p>
+<p>评分：明确假设 1 分，代入及 −3C/2 系数 3 分，常数与基础 2 分，下界 2 分。</p></div><nav class="up"><a href="lecture-4.html" class="">回本讲</a><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></article><article id="quiz1-q3"><h2><span class="num">Quiz1 Q3</span>　分治设计（15 分，建议 10 分钟）</h2><div class="micro">自编题 · <a href="lecture-3.html" class="">L3</a></div><div class="prompt"><p>有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>h</mi></msup><mo>≥</mo><mn>2</mn></mrow></semantics></math> 个不同数，找最小与第二小，最多使用</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></semantics></math></p>
+<p>次数组值比较。</p>
+<p>(a) 描述不排序的算法及存什么信息（5 分）。 (b) 证明第二小一定在你的候选集里（4 分）。 (c) 写第一阶段比较次数递推，推导总比较次数，并分析一种具体实现的时间与辅助空间（6 分）。</p></div><div class="answer"><strong class="answer-label">配套解析 · 自编</strong><p>(a) 将数按平衡锦标赛两两比较，较小者晋级，存每场比赛直接败者及赢家关系。最终冠军为最小值；从冠军直接击败的 log₂n 个数里找最小值作为第二小。可用 O(n) 个比赛节点和指针，避免复制完整历史。（5 分）</p>
+<p>(b) 第二小若输给其他数，则那个数比它更小，而它不是全局最小，矛盾。因而第二小只可能被冠军直接淘汰，必在名单内。名单最小就是第二小。（4 分）</p>
+<p>(c) C(1)=0，C(n)=2C(n/2)+1=n−1。冠军参与 h=log₂n 场；候选里找最小用 h−1 次。总 n−1+h−1=n+log₂n−2。比赛树构建及查找总 Θ(n) 时间、Θ(n) 辅助空间。（递推 2 分，次数 2 分，时间空间 2 分）</p></div><nav class="up"><a href="lecture-3.html" class="">回本讲</a><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></article><article id="quiz1-q4"><h2><span class="num">Quiz1 Q4</span>　DP 建模与边界（25 分，建议 20 分钟）</h2><div class="micro">自编题 · <a href="lecture-6.html" class="">L6</a></div><div class="prompt"><p>(a) 实验时长为 1、2、3，总时长恰好 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi></semantics></math>；禁止相邻两个 3；顺序不同视为不同方案，空序列计 1。定义状态，写转移、所有必要基础情况及 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>S</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 伪代码，给时间空间（12 分）。</p>
+<p>(b) 0–1 背包，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi><mo>=</mo><mn>5</mn></mrow></semantics></math>，物品的（重量，价值）为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>1</mn></msub><mo>,</mo><msub><mi>v</mi><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>2</mn></msub><mo>,</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>3</mn></msub><mo>,</mo><msub><mi>v</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="1.0em"></mspace><mo stretchy="false" form="prefix">(</mo><msub><mi>w</mi><mn>4</mn></msub><mo>,</mo><msub><mi>v</mi><mn>4</mn></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>写“至多容量”的二维状态转移，并填出各行 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>5</mn></mrow></semantics></math> 的 DP 表，给最优选物（8 分）。</p>
+<p>(c) 若改为必须恰好装满，初始化如何改变？一维压缩的 0–1 背包为何容量应倒序？（5 分）</p></div><div class="answer"><strong class="answer-label">配套解析 · 自编</strong><p>(a) A[s] 表示总时长 s、最后非 3 的序列数；B[s] 表示最后是 3；约定空序列计入 A[0]。</p>
+<p>F[s]=A[s]+B[s]，A[s]=F[s−1]+F[s−2]，B[s]=A[s−3]。</p>
+<p>A[0]=F[0]=1，B[0]=0，负下标贡献 0。</p>
+<pre class="text"><code>A[0]=1; B[0]=0; F[0]=1
+for s=1 to S:
+    A[s]=F[s-1]
+    if s&gt;=2: A[s]+=F[s-2]
+    B[s]=0
+    if s&gt;=3: B[s]=A[s-3]
+    F[s]=A[s]+B[s]
+return F[S]</code></pre>
+<p>最后一步为 1/2/3 三类，互斥且穷尽；放 3 时前序列只能最后非 3。归纳得计数正确。每次算术 O(1) 时，时间 O(S)，数组空间 O(S)；滚动保留固定历史可 O(1)。校验 F[3]=4、F[6]=23。</p>
+<p>评分：状态 2 分，转移 3 分，边界 2 分，伪代码 2 分，正确性 1 分，时间空间 2 分。</p>
+<p>(b) D[i,w]：前 i 件、总重量≤w 的最大价值。初始化 D[0,w]=0；放不下第 i 件时 D[i,w]=D[i−1,w]，否则</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mi>D</mi><mo stretchy="false" form="prefix">[</mo><mi>i</mi><mo>−</mo><mn>1</mn><mo>,</mo><mi>w</mi><mo>−</mo><msub><mi>w</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>+</mo><msub><mi>v</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<table>
+<thead>
+<tr>
+<th>i</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>7</td>
+</tr>
+</tbody>
+</table>
+<p>最优取第 1、2 件，重量 5、价值 7。（状态转移 3 分，表 4 分，选物 1 分）</p>
+<p>(c) 恰好版二维初始化 D[0,0]=0，D[0,w&gt;0]=−∞；正重量下 D[i,0]=0。按同样转移，不可达保持 −∞。一维对应 dp[0]=0、dp[w&gt;0]=−∞。</p>
+<p>0–1 倒序让 dp[w−w_i] 保持没有使用当前物品的上一轮值；正序可能重复用当前物品，变成完全背包。（恰好初始化 3 分，倒序理由 2 分）</p></div><nav class="up"><a href="lecture-6.html" class="">回本讲</a><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></article><article id="quiz1-q5"><h2><span class="num">Quiz1 Q5</span>　贪心与交换论证（25 分，建议 17 分钟）</h2><div class="micro">自编题 · <a href="lecture-7.html" class="">L7</a></div><div class="prompt"><p>(a) 活动为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>3</mn><mo>,</mo><mn>6</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。说明最短时长优先为何失败；给正确策略，并用交换论证证明（8 分）。</p>
+<p>(b) 三个任务的耗时 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi></semantics></math> 与收费速率 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi></semantics></math> 为</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>:</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>A</mi></msub><mo>,</mo><msub><mi>c</mi><mi>A</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>3</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>B</mi><mo>:</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>B</mi></msub><mo>,</mo><msub><mi>c</mi><mi>B</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="2.0em"></mspace><mi>C</mi><mo>:</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>t</mi><mi>C</mi></msub><mo>,</mo><msub><mi>c</mi><mi>C</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p>每小时直到完成收费，目标最小总费用。给最优顺序及费用，从相邻交换推出一般排序规则（9 分）。</p>
+<p>(c) 符号频数为 5、9、12、13、16、45。写每轮 Huffman 合并权重及总位数，用叶子深度再核验一次；给算法时间复杂度，并用一句话解释贪心选择的正确性依据（8 分）。</p></div><div class="answer"><strong class="answer-label">配套解析 · 自编</strong><p>(a) 最短 [2,4) 与另两个都冲突，只能选 1；选择 [0,3)、[3,6) 可选 2。正确策略是可行活动里选最早结束的。取最优解首活动 o，与贪心 g 比较，f_g≤f_o，替换 o 为 g 不影响后续可行性，数量不变，故存在包含 g 的最优解，再递归处理剩余活动。（反例 2 分，策略 2 分，交换证明 4 分）</p>
+<p>(b) c/t：A=5/3，B=2，C=1/2，顺序 B,A,C。完成时间 1,4,6，费用 2·1+5·4+1·6=28。</p>
+<p>交换式：cost(AB)−cost(BA)=t_Ac_B−t_Bc_A；A 在前不劣 iff c_A/t_A≥c_B/t_B。共同开始时间的项抵消，后续任务完成时间不变；消除所有相邻逆序得到按比值降序的最优序。（顺序 2 分，费用 2 分，交换推导 3 分，全局论证 2 分）</p>
+<p>(c) 合并：5+9=14；12+13=25；14+16=30；25+30=55；45+55=100。</p>
+<p>合并成本总和 14+25+30+55+100=224 位。</p>
+<p>对应叶深：5、9 深 4；12、13、16 深 3；45 深 1。</p>
+<p>加权核验 5·4+9·4+12·3+13·3+16·3+45·1=224。</p>
+<p>最小堆实现 O(k log k) 时间，O(k) 空间。贪心依据：可以交换得到一棵最优树，使最小的两个频数位于最深兄弟叶；缩并后求解子问题，再展开最优性不变。（合并 3 分，总成本 1 分，深度核验 2 分，复杂度 1 分，正确性依据 1 分）</p></div><nav class="up"><a href="lecture-7.html" class="">回本讲</a><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></article><h2 id="extra">自编加练</h2><nav aria-label="自编练习" class="jump practice"><a href="drill.html" class="">专题短答</a><a href="classic.html" class="">经典例题</a><a href="mock-a.html" class="">模拟卷 A</a><a href="mock-b.html" class="">模拟卷 B</a><a href="mock-c.html" class="">模拟卷 C</a><a href="mock-quiz.html" class="">Quiz 1 模拟</a></nav><nav class="up"><a href="#top" class="">↑ 题号</a><a href="index.html" class="">总目录</a></nav></main></body></html>
