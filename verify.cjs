@@ -7,6 +7,7 @@ const files=fs.readdirSync('docs').filter(f=>f.endsWith('.html'));
 const widths=(process.env.WIDTHS||'162,198,216,375,1280').split(',').map(Number);
 const errors=[],report=[],smalls=[];
 const check=(cond,msg)=>{if(!cond)errors.push(msg)};
+check(files.includes('np.html'),'missing NP reference page');
 async function idle(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>r())))))}
 (async()=>{
  const browser=await chromium.launch({headless:true});
@@ -33,9 +34,24 @@ async function idle(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
      check(ids[file].size===init.id.length,[file,'duplicate ids']);
      if(init.latex.length||init.images.length||!init.main)errors.push([file,'markup',init.latex,init.images]);
      for(const target of init.links)links.push([file,target]);
+     if(file==='np.html'){
+       const sections=init.id.filter(id=>/^s\d+$/.test(id));
+       check(sections.length===8,[file,'section count',sections]);
+       for(let i=1;i<=8;i++){
+         const id='s'+i;
+         check(ids[file].has(id)&&init.links.includes('#'+id),[file,'section anchor',id]);
+       }
+       const tables=await p.locator('main table').count();
+       // Count original MathML only, excluding cloned headers in stacked tables.
+       const math=await p.locator('main math[display]').evaluateAll(nodes=>nodes.filter(m=>!m.closest('strong.key')).length);
+       check(tables===6,[file,'tables',tables]);
+       check(math>=190,[file,'original equations',math]);
+       const forbidden=init.links.filter(h=>/\.pdf(?:[?#]|$)|^\s*(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(h));
+       check(!forbidden.length,[file,'PDF or external links',forbidden]);
+     }
      for (let w of widths){
        await p.setViewportSize({width:w,height:740});await idle(p);
-       if(['index','lecture-19','exercises','final-2022','topics'].includes(file.split('.')[0])&&[162,375,1280].includes(w))await p.screenshot({path:path.join(dest,file+'-'+w+'.png')});
+       if(['index','lecture-19','exercises','final-2022','topics','np'].includes(file.split('.')[0])&&[162,375,1280].includes(w))await p.screenshot({path:path.join(dest,file+'-'+w+'.png')});
        let pre=await p.evaluate(()=>document.documentElement.scrollWidth);
        if(pre>w)errors.push([file,w,'initial',pre]);
        if(w===widths[0]){
@@ -92,10 +108,17 @@ async function idle(p){await p.evaluate(()=>new Promise(r=>requestAnimationFrame
  p.on('pageerror',e=>errors.push(String(e)));
  await p.goto(root+'index.html?view=compact');
  check(await p.locator('.reader').evaluate(x=>getComputedStyle(x).fontSize==='10.8px'),'force compact');
+ await p.locator('.choices a[href*="np.html"]').click();await idle(p);
+ check(p.url().endsWith('/np.html?view=compact'),'NP compact navigation');
+ check(await p.locator('.reader').evaluate(x=>getComputedStyle(x).fontSize==='10.8px'),'NP compact font');
+ await p.locator('main a[href="#s3"]').first().click();await idle(p);
+ check(p.url().endsWith('/np.html?view=compact#s3'),'NP compact section');
+ await p.locator('#s3 a[href*="index.html"]').filter({hasText:'总目录'}).first().click();await idle(p);
+ check(p.url().endsWith('/index.html?view=compact'),'NP compact home');
  await p.locator('.choices a[href*="topics.html"]').click();
  await p.waitForLoadState();
  check(p.url().includes('topics.html?view=compact'),'compact navigation');
- for(const [q,expect] of [['并查集','lecture-21'],['KMP','lecture-19'],['L16','lecture-16'],['L19.04','lecture-19.html?view=compact#t4'],['A3 Q2','exercises.html?view=compact#a3-q2'],['Chernoff','lecture-16'],['不存在zz991','']]){
+ for(const [q,expect] of [['并查集','lecture-21'],['KMP','lecture-19'],['L16','lecture-16'],['L19.04','lecture-19.html?view=compact#t4'],['A3 Q2','exercises.html?view=compact#a3-q2'],['Chernoff','lecture-16'],['NP 速查','/np.html?view=compact'],['不存在zz991','']]){
     await p.locator('#filter').fill(q);
     const hrefs=await p.locator('.topic:not([hidden])').evaluateAll(links=>links.map(l=>l.href));
     check(expect?hrefs.some(h=>h.includes(expect)):!hrefs.length,[q,expect,hrefs.slice(0,3)]);

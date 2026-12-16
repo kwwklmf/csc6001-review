@@ -191,12 +191,25 @@ for k,n in enumerate(nums):
     b+='</section><nav class="turn">'+(link(f'lecture-{nums[k-1]}.html','‹ 上一讲') if k else '<span></span>')+link('index.html','总目录')+(link(f'lecture-{nums[k+1]}.html','下一讲 ›') if k+1<len(nums) else '<span></span>')+'</nav>'
     page(f'lecture-{n}',title,'lecture',b)
 def total(key):return sum(row[key] for row in lecturestats.values())
+# A cross-lecture reference. Keep the lecture numbering and topic counts intact.
+nphead,nprows=sections(C/'np.md')
+np_title,np_intro=nphead.split('\n',1)
+np_title=np_title.split('｜',1)[1]
+np_tabs=['归约表','问题定义','图题互转','数值归约','逻辑与图','路线图','Karp 21 题','证明模板']
+assert len(nprows)==len(np_tabs)
+b=f'<div class="kicker">CSC6001 · Lecture 12–14</div><h1>{e(np_title)}</h1>'
+b+=navlinks([(f'#s{i}',t) for i,t in enumerate(np_tabs,1)],'local','速查目录')
+b+='<div class="micro">'+md(np_intro)+'</div>'
+for i,(title,body) in enumerate(nprows,1):
+    b+=f'<section id="s{i}"><h2>{e(title)}</h2>'+md(body)+up('速查目录')+'</section>'
+    idx('NP 速查 · 讲义 12–14',f'NP.{i:02d}','速查',title.split('、',1)[-1],f'np.html#s{i}',np_title+' '+np_tabs[i-1]+' '+body)
+page('np',np_title,'np',b)
 # Search index, ordered by source. Only the search page loads the full-text data.
 grouped=collections.defaultdict(list)
 for g,tag,kind,label,url,src in search:grouped[g].append((tag,kind,label,url,src))
 gnames=sorted(grouped,key=lambda x:0 if x.startswith('Lecture ') else 1)
 b='<h1>知识点索引</h1><div class="search" hidden><input type="search" id="filter" placeholder="中文、English、L16、A3 Q2…" aria-label="搜索全站"><select aria-label="筛选类型" id="type"><option value="">全部内容</option>'
-for x in ['讲义','证明','算法','定义','课堂题','作业','真题','自编']:b+=f'<option>{x}</option>'
+for x in ['讲义','证明','算法','定义','课堂题','作业','真题','自编','速查']:b+=f'<option>{x}</option>'
 b+='</select><button id="clear" type="button">清空</button></div><div class="micro" aria-live="polite" id="hit"></div>'
 b+=navlinks([('#s'+str(i),'L'+str(nums[i]) if i<len(nums) else g.split(' ·')[0]+(' 题' if '课堂' in g else '')) for i,g in enumerate(gnames)])
 texts=[]
@@ -217,7 +230,8 @@ b+=f'''<div class="intro">{len(nums)} 讲 · {total('entries')} 个知识点 · 
 <a class="primary" href="exercises.html">全部习题 <b>{excounts['exercises']} 题 →</b></a>
 <a class="secondary" href="topics.html">知识点索引 <b>→</b></a>
 <a class="secondary paper-link" href="final-2022.html">2022 期末卷 <b>→</b></a>
-<a class="secondary" href="#practice">自编加练 <b>197 题 ↓</b></a></div>
+<a class="secondary" href="#practice">自编加练 <b>197 题 ↓</b></a>
+<a class="secondary np-link" href="np.html">NP 问题定义与归约速查 <b><span>L12–14　</span>→</b></a></div>
 <div class="gridhead"><span>分讲目录</span><span>知识点</span><span>证明</span><span>PDF 页数</span></div>'''
 for n,r in lecturestats.items():
     b+=f'''<div class="lecture-row"><a class="lecture-title" href="lecture-{n}.html"><strong class="lecno"><span>Lecture </span>{n:02d}</strong><span>{e(r['title'])}</span><span class="arrow" aria-hidden="true">›</span></a>'''

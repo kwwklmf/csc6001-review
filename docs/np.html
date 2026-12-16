@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="color-scheme" content="only light"><meta name="robots" content="noindex,noarchive">
+<title>NP 问题定义与归约速查 · CSC6001</title>
+<link rel="stylesheet" href="reader.css">
+<link id="compact" rel="stylesheet" href="compact.css" media="screen and (max-width: 360px)">
+<script>if(new URLSearchParams(location.search).get('view')==='compact')document.getElementById('compact').media='screen'</script>
+<script src="reader.js" defer></script></head>
+<body class="np" id="top"><header><div class="bar"><a class="brand" href="index.html" aria-label="算法分析总目录"><svg width="28" height="25" viewBox="0 0 28 25" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 6v4L5 16M14 10l9 6"/><circle cx="5" cy="19" r="3.5"/><circle cx="23" cy="19" r="3.5"/><circle fill="currentColor" cx="14" cy="4" r="3"/></g></svg><span>CSC6001</span></a><nav aria-label="主要导航"><a href="index.html">总目录</a><a href="topics.html">知识点</a><a href="exercises.html">习题</a><a href="final-2022.html">真题</a></nav></div></header>
+<main class="reader"><div class="kicker">CSC6001 · Lecture 12–14</div><h1>NP 问题定义与归约速查</h1><nav aria-label="速查目录" class="local"><a href="#s1" class="">归约表</a><a href="#s2" class="">问题定义</a><a href="#s3" class="">图题互转</a><a href="#s4" class="">数值归约</a><a href="#s5" class="">逻辑与图</a><a href="#s6" class="">路线图</a><a href="#s7" class="">Karp 21 题</a><a href="#s8" class="">证明模板</a></nav><div class="micro"><p>按课件的判定版本整理。讲义页码对应 PDF 页序。<a href="lecture-12.html">Lecture 12</a> · <a href="lecture-13.html">Lecture 13</a> · <a href="lecture-14.html">Lecture 14</a></p></div><section id="s1"><h2>一、归约速查</h2><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><msub><mo>≤</mo><mi>p</mi></msub><mi>B</mi></mrow></semantics></math> 表示有一个多项式时间可计算的函数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi></semantics></math>，对 <strong>每个</strong> 实例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> 都有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>A</mi><mo>⇔</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>∈</mo><mi>B</mi></mrow></semantics></math>。箭头从原题指向构造出的新题。能解右边，就能解左边。证明 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math> 难，从已知难的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math> 出发。</p>
+<table>
+
+<thead>
+<tr>
+<th>归约方向</th>
+<th>构造要点</th>
+<th>课件页码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PARTITION → KNAPSACK（精确和）</td>
+<td>数列不变，目标取总和一半。总和奇数时输出固定 No 实例</td>
+<td>L13 pp.9–12</td>
+</tr>
+<tr>
+<td>KNAPSACK（精确和）→ PARTITION</td>
+<td>原总和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi></semantics></math>，目标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>。添加 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow></semantics></math>，迫使两数各占一边</td>
+<td>L13 pp.13–16</td>
+</tr>
+<tr>
+<td>CIRCUIT-SAT → SAT</td>
+<td>每根线一个变量，各门写双向约束，强制输出为真</td>
+<td>L13 pp.27–30</td>
+</tr>
+<tr>
+<td>SAT → 3-CNF-SAT</td>
+<td>语法树内部节点引入变量，根为真，局部约束转 CNF，短子句补到三个文字</td>
+<td>L14 pp.5–10</td>
+</tr>
+<tr>
+<td>3-CNF-SAT → CLIQUE</td>
+<td>每个子句三个点，跨子句且不互否才连边。目标团大小等于子句数</td>
+<td>L14 pp.11–15</td>
+</tr>
+<tr>
+<td>CLIQUE → VERTEX-COVER</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>L14 pp.16–19</td>
+</tr>
+<tr>
+<td>CLIQUE → IND-SET</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>L14 pp.20–22，练习 34-1</td>
+</tr>
+<tr>
+<td>IND-SET ↔︎ VERTEX-COVER</td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo><mo>↦</mo><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>L14 p.22，等价关系直接推出</td>
+</tr>
+<tr>
+<td>HAM-CYCLE → TSP</td>
+<td>补成完全图。原边费用 0，新增边费用 1，预算 0</td>
+<td>L14 pp.23–26</td>
+</tr>
+</tbody>
+</table>
+<p><strong>另有三条只标方向或在文字里提及的关系</strong>。L14 pp.4、28 画出 3-CNF-SAT → SUBSET-SUM、VERTEX-COVER → HAM-CYCLE。p.23 还提到从 3-CNF-SAT 可归约到 HAM-CYCLE。第六节解释这些关系。L13 pp.23–24 的历史清单与路线图单列在最后。</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s2"><h2>二、每道题究竟问什么</h2><h3>1. 分清问题类别（L12 pp.9–13、18–29、36–38，L13 pp.7–8、19、33–34）</h3>
+<ul>
+<li><strong>P</strong> 里的判定问题可以用确定性算法在多项式时间内解决。</li>
+<li><strong>NP</strong> 里的判定问题具有多项式时间验证器。每个 Yes 实例至少有一份长度为输入规模多项式的证书能通过验证，每个 No 实例都没有能通过的证书。</li>
+<li><strong>NP-hard</strong> 要求每个 NP 问题都能多项式时间归约到该问题。它本身未必在 NP 里。</li>
+<li><strong>NP-complete（NPC）</strong> 同时满足属于 NP 和 NP-hard。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>⊆</mo><mi>N</mi><mi>P</mi></mrow></semantics></math>。任一 NPC 问题有多项式时间算法都会推出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>N</mi><mi>P</mi></mrow></semantics></math>。</li>
+</ul>
+<p><strong>考试写法</strong>　A decision problem <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math> is NP-complete if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∈</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow></mrow></semantics></math> and every problem <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∈</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow></mrow></semantics></math> is polynomial-time many-one reducible to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math>.</p>
+<p><strong>判定与优化</strong>　“能否用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个点覆盖所有边”是判定题。“最少用几个点”是优化题。以下 NP 完全性都针对判定版。优化器可直接与门槛比较。若最优值在已知的有界整数范围内，反过来可多次调用判定器做二分查找。这与一次多项式映射的要求不同。</p>
+<h3>2. 逻辑、电路与数值问题</h3>
+<table>
+
+<thead>
+<tr>
+<th>问题</th>
+<th>判定版定义</th>
+<th>Yes 证书与课件位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CIRCUIT-SAT</strong> 电路可满足性</td>
+<td>给定由 AND、OR、NOT 组成的组合电路，是否存在输入使指定输出为 1？</td>
+<td>输入比特，按拓扑顺序计算。L13 pp.21–22</td>
+</tr>
+<tr>
+<td><strong>SAT</strong> 布尔可满足性</td>
+<td>给定布尔公式 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ϕ</mi></semantics></math>，是否存在一组变量真值使整个公式为真？</td>
+<td>一份赋值，代入求值。L13 p.5、pp.26–28</td>
+</tr>
+<tr>
+<td><strong>CNF-SAT</strong> 合取范式可满足性</td>
+<td>公式是若干子句的 AND，每个子句是若干文字的 OR。能否让每个子句至少有一个真文字？</td>
+<td>一份赋值。L13 p.23、L14 p.5</td>
+</tr>
+<tr>
+<td><strong>3-CNF-SAT / 3-SAT</strong></td>
+<td>课件要求每个子句恰好有三个不同的文字，是否存在使全部子句成立的赋值？文字（literal）指 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><mi>x</mi></mrow></semantics></math></td>
+<td>一份赋值。L14 pp.5–6</td>
+</tr>
+<tr>
+<td><strong>0–1 KNAPSACK</strong> 0–1 背包</td>
+<td>每件物品至多选一次。能否选出物品使总重量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>C</mi></mrow></semantics></math> 且总价值 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mi>V</mi></mrow></semantics></math>？</td>
+<td>选中物品的下标。L12 pp.10–11、43</td>
+</tr>
+<tr>
+<td><strong>KNAPSACK（L13）/ SUBSET-SUM</strong> 精确子集和</td>
+<td>给定非负整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>a</mi><mi>n</mi></msub></mrow></semantics></math> 和整数 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>，能否选出一组下标 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi></semantics></math> 使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><mi>K</mi></mrow></semantics></math>？</td>
+<td>下标集 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi></semantics></math>。相同数值的不同下标仍可分别选择。L13 pp.9–16、L14 p.4</td>
+</tr>
+<tr>
+<td><strong>PARTITION</strong> 等和划分</td>
+<td>能否把所有下标分成两组，使 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>I</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub><mo>=</mo><msub><mo>∑</mo><mrow><mi>i</mi><mo>∉</mo><mi>I</mi></mrow></msub><msub><mi>a</mi><mi>i</mi></msub></mrow></semantics></math>？两组的元素个数可以不同</td>
+<td>给出一边的下标，另一边取剩余下标。L13 pp.9–16</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么两种 KNAPSACK 有联系？</strong> 令第 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi></semantics></math> 件物品的重量和价值都为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>a</mi><mi>i</mi></msub></semantics></math>，容量和价值门槛都为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>，同一个和就必须既 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>K</mi></mrow></semantics></math> 又 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mi>K</mi></mrow></semantics></math>。这给出 SUBSET-SUM 到 0–1 KNAPSACK 的一个归约，属于补充理解。</p>
+<h3>3. 图问题</h3>
+<p>以下按简单无向图 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>V</mi><mo>,</mo><mi>E</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 书写，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi></semantics></math> 为顶点数。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math> 表示补图，顶点不变，两不同顶点间的有边、无边互换。</p>
+<table>
+
+<thead>
+<tr>
+<th>问题</th>
+<th>判定版定义</th>
+<th>Yes 证书与课件位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CLIQUE</strong> 团</td>
+<td>能否选出至少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个顶点，使其中每两个不同顶点都有边相连？</td>
+<td>顶点表，检查每一对。L12 p.43、L14 pp.11–15</td>
+</tr>
+<tr>
+<td><strong>INDEPENDENT-SET / IND-SET</strong> 独立集</td>
+<td>能否选出至少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个顶点，使其中任意两个顶点之间都没有边？</td>
+<td>顶点表，检查内部无边。L14 pp.20–22</td>
+</tr>
+<tr>
+<td><strong>VERTEX-COVER / NODE COVER</strong> 顶点覆盖</td>
+<td>能否选出至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个顶点，使每条边至少有一个端点被选？</td>
+<td>顶点表，逐边检查。L12 pp.23–28、L14 pp.16–19</td>
+</tr>
+<tr>
+<td><strong>HAM-CYCLE</strong> 哈密顿回路</td>
+<td>图中能否沿已有边经过每个顶点恰好一次，最后回到起点？</td>
+<td>顶点排列，检查每条相邻边及首尾边。L12 p.43、L14 pp.23–26</td>
+</tr>
+<tr>
+<td><strong>TSP</strong> 旅行商</td>
+<td>给定带费用的完全图和预算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>，是否有一条访问每个顶点恰好一次且回到起点、总费用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>K</mi></mrow></semantics></math> 的巡回路线？</td>
+<td>顶点排列，累加费用，包括回程。L14 pp.23–26</td>
+</tr>
+<tr>
+<td><strong>LONGEST SIMPLE PATH</strong> 最长简单路径</td>
+<td>无权图中是否有一条不重复顶点、至少经过 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 条边的路径？若题目指定起终点，还要满足端点要求</td>
+<td>顶点序列，查边、长度与无重复。L12 p.43</td>
+</tr>
+<tr>
+<td><strong>PLANAR <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math>-COLORABILITY</strong> 平面图着色</td>
+<td>给定平面图，能否用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 种颜色给顶点染色，使每条边两端颜色不同？</td>
+<td>颜色表。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow></semantics></math> 要求无边，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow></semantics></math> 检查二分性，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow></semantics></math> 是 NP 完全情形，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow></semantics></math> 对平面图总可行。L12 pp.5–8</td>
+</tr>
+</tbody>
+</table>
+<p><strong>读清阈值。</strong> 当 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>k</mi><mo>≤</mo><mi>n</mi></mrow></semantics></math> 时，大小至少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 的团或独立集可缩到恰好 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math>，大小至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 的覆盖可补到恰好 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math>。L14 pp.11、16、20 的文字若严格写成 larger than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 或 smaller than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math>，就分别换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mi>k</mi><mo>+</mo><mn>1</mn></mrow></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>k</mi><mo>−</mo><mn>1</mn></mrow></semantics></math>。表里按后面正式归约的门槛统一书写。</p>
+<p><strong>L12 里的对照例子。</strong> 给定加权图，MST 判定版问是否有总权重至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math> 的生成树。它与无权或非负权最短路、双序列 LCS、最大连续子数组的常规判定版都属于 P，因而也在 NP 中。p.43 的 Scheduling 取决于模型，不能把所有调度题归到同一类。pp.39–42 的停机问题不可判定，因而不在 NP。</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s3"><h2>三、三个图问题的六个方向（L14 pp.17–22）</h2><p><strong>把两件事分开想。</strong></p>
+<ol>
+<li><strong>换图，点集不动。</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi></semantics></math> 里的点在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi></semantics></math> 两两有边，等价于它们在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math> 两两无边。团和独立集互换，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 不变。</li>
+<li><strong>换点集，图不动。</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi></semantics></math> 内部没有边，等价于每条边都碰到 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>\</mo><mi>U</mi></mrow></semantics></math>。独立集和顶点覆盖互换，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 改成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></semantics></math>。</li>
+<li><strong>两步连用。</strong> 团变顶点覆盖，既取补图，又把大小换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></semantics></math>。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>原实例</th>
+<th>同等答案的第一个实例</th>
+<th>同等答案的第二个实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CLIQUE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>IND-SET<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>VERTEX-COVER<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+</tr>
+<tr>
+<td>IND-SET<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>CLIQUE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>VERTEX-COVER<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+</tr>
+<tr>
+<td>VERTEX-COVER<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>IND-SET<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+<td>CLIQUE<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>G</mi><mo accent="true">‾</mo></mover><mo>,</mo><mi>n</mi><mo>−</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></td>
+</tr>
+</tbody>
+</table>
+<p><strong>课件 p.22 的六点例子。</strong> 在 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi></semantics></math> 中，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mo stretchy="false" form="prefix">{</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>,</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math> 四个点两两相连。换成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math> 后，这四点内部完全没有边，所以它们是大小 4 的独立集。补图里的每条边都只能碰到余下的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi></semantics></math> 或 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi></semantics></math>，因此 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mi>z</mi><mo>,</mo><mi>w</mi><mo stretchy="false" form="postfix">}</mo></mrow></semantics></math> 是大小 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>−</mo><mn>4</mn><mo>=</mo><mn>2</mn></mrow></semantics></math> 的顶点覆盖。</p>
+<p><strong>English proof.</strong> A set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi></semantics></math> is a clique in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi></semantics></math> if and only if no two vertices of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi></semantics></math> are adjacent in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math>. This holds if and only if every edge of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math> has an endpoint in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>V</mi><mo>\</mo><mi>U</mi></mrow></semantics></math>. Hence <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>G</mi></semantics></math> has a clique of size at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> if and only if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><mi>G</mi><mo accent="true">‾</mo></mover></semantics></math> has a vertex cover of size at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mi>k</mi></mrow></semantics></math>. Taking the graph complement takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> time. The same equivalences work in reverse.</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s4"><h2>四、两道数值归约，直接用课件数字算（L13 pp.9–16）</h2><h3>PARTITION → KNAPSACK</h3>
+<p>给定 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn></mrow></semantics></math>，总和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>26</mn></mrow></semantics></math>。等分要求每边是 13，所以交给精确子集和的输入是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo>,</mo><mn>7</mn><mo>,</mo><mn>8</mn><mo>;</mo><mi>K</mi><mo>=</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。取 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>8</mn><mo>=</mo><mn>13</mn></mrow></semantics></math>，余下 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>13</mn></mrow></semantics></math>。</p>
+<p><strong>English proof.</strong> Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi></semantics></math> be the sum. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi></semantics></math> is odd, output a fixed no-instance such as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">[</mo><mn>2</mn><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>. Otherwise keep all items and set the target to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>/</mi><mn>2</mn></mrow></semantics></math>. A subset reaches the target if and only if it and its complement have equal sums. Computing the sum and target takes polynomial time in the input bit length.</p>
+<h3>KNAPSACK → PARTITION</h3>
+<p>现在目标是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>11</mn></mrow></semantics></math>，而总和的一半是 13。要让和为 11 的一组与和为 15 的一组打平，前者就要多补 4。还必须保证补进去的两个数不会跑到同一边。</p>
+<p>课件用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mi>S</mi><mi>/</mi><mn>2</mn></mrow></semantics></math>，加入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>H</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math> 与 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>H</mi></mrow></semantics></math>。直接用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi></semantics></math> 写就是 <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow></semantics></math></strong>。新增后总和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math>，每边必须是 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi><mo>+</mo><mi>K</mi></mrow></semantics></math>。</p>
+<ul>
+<li>本例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>26</mn></mrow></semantics></math>，新增 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>,</mo><mn>52</mn></mrow></semantics></math>，每边目标为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>63</mn></semantics></math>。</li>
+<li>原问题有解 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>11</mn></mrow></semantics></math>，因此可以分成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><mn>6</mn><mo>+</mo><mn>52</mn><mo>=</mo><mn>7</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>48</mn><mo>=</mo><mn>63</mn></mrow></semantics></math>。</li>
+<li>反过来，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>48</mn><mo>+</mo><mn>52</mn><mo>&gt;</mo><mn>63</mn></mrow></semantics></math>，两数必须分开。拿到 52 的一组，旧数必须恰好凑出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>63</mn><mo>−</mo><mn>52</mn><mo>=</mo><mn>11</mn></mrow></semantics></math>。</li>
+</ul>
+<p><strong>English proof.</strong> For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&lt;</mo><mn>0</mn></mrow></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>&gt;</mo><mi>S</mi></mrow></semantics></math>, output a fixed no-instance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></semantics></math>. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>, output a fixed yes-instance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow></semantics></math>. Otherwise append <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow></semantics></math>. Each side must sum to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi><mo>+</mo><mi>K</mi></mrow></semantics></math>. A subset of sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math> together with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow></semantics></math> reaches this value, and so does its complement together with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow></semantics></math>. Conversely, the new items sum to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>S</mi><mo>+</mo><mn>2</mn><mi>K</mi><mo>&gt;</mo><mn>2</mn><mi>S</mi><mo>+</mo><mi>K</mi></mrow></semantics></math>, so they must be separated. The side containing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>S</mi></mrow></semantics></math> therefore contains old items of sum exactly <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>. Addition and doubling use polynomially many bit operations.</p>
+<p><a href="final-2022.html#q5">复习站的 2022 期末第 5 题</a> 也考了这两个方向。站内真题解答使用另一组有效的大数，考试任选一种完整构造即可。</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s5"><h2>五、逻辑题如何变成图题，再变成带权图题</h2><h3>CIRCUIT-SAT → SAT（L13 pp.27–30）</h3>
+<p>给电路每根线一个变量，输出线为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi></semantics></math>。每个门写出一个双向等价约束，例如 AND 门写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↔</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。最后把 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi></semantics></math> 与所有约束用 AND 连接。<strong>漏写 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>o</mi></semantics></math> 会允许输出为 0 的合法电路运行。</strong></p>
+<p><strong>English proof.</strong> An input making the circuit output one extends to a satisfying assignment by evaluating all wires. Conversely, every satisfying assignment obeys each gate equation, so induction in topological order gives the actual wire values. The output constraint forces the circuit to accept. There is one local equation per gate, of total size polynomial in the circuit description.</p>
+<h3>SAT → 3-CNF-SAT（L14 pp.5–10）</h3>
+<ol>
+<li>把公式画成二叉语法树，每个内部节点用新变量记录输出，要求根为真。</li>
+<li>每个新变量与原来的逻辑运算写成双向等价。例如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↔</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∧</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 可写成 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><mi>z</mi><mo>∨</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><mi>z</mi><mo>∨</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>z</mi><mo>∨</mo><mo>¬</mo><mi>a</mi><mo>∨</mo><mo>¬</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。一般做法是对局部约束列真值表，为每个使约束为假的输入行写一个恰好排除该行的子句。</li>
+<li>删掉恒真子句、合并重复文字。三文字子句保留。二文字子句 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mi>a</mi><mo>∨</mo><mi>b</mi></mrow></semantics></math> 改为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>∨</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>D</mi><mo>∨</mo><mo>¬</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。一文字子句 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi></semantics></math> 改为下列四个子句的合取，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>q</mi></mrow></semantics></math> 均为新变量。</li>
+</ol>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∨</mo><mi>p</mi><mo>∨</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∨</mo><mi>p</mi><mo>∨</mo><mo>¬</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow></mrow><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∨</mo><mo>¬</mo><mi>p</mi><mo>∨</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>∨</mo><mo>¬</mo><mi>p</mi><mo>∨</mo><mo>¬</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow></semantics></math></p>
+<p><strong>English proof.</strong> A satisfying assignment extends to the node values given by the parse tree. Conversely, the local equations force those values, and the root must be true. Padding a true clause makes every replacement clause true. If the original clause is false, every choice of the new bits falsifies one replacement clause. Each node involves at most three variables and generates only constantly many clauses, so the construction is polynomial.</p>
+<p><strong>课件勘误。</strong> 以 L14 p.7 的语法树为准，pp.8–9 两处应保留原运算，即 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>3</mn></msub><mo>↔</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>→</mo><msub><mi>x</mi><mn>2</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>y</mi><mn>6</mn></msub><mo>↔</mo><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>↔</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。直接改成 AND 会改变语义。</p>
+<h3>3-CNF-SAT → CLIQUE（L14 pp.11–15）</h3>
+<p>假设有 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi></semantics></math> 个子句。每个子句建三个点，分别对应三个文字的这一次出现。两个点之间连边当且仅当它们来自<strong>不同子句</strong>且<strong>不互为否定</strong>。输出 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>G</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。</p>
+<p><strong>课件 p.13 的例子。</strong> 从 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><mo>¬</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>、<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>2</mn></msub><mo>∨</mo><msub><mi>x</mi><mn>3</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 分别选 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>,</mo><msub><mi>x</mi><mn>2</mn></msub><mo>,</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></semantics></math>。两个 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub></semantics></math> 来自不同子句，是两个点，可以相连。<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub></semantics></math> 和 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>¬</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></semantics></math> 才是冲突。令 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow></semantics></math>，三句全真。</p>
+<p><strong>English proof.</strong> From a satisfying assignment choose one true literal occurrence per clause. No two chosen literals are complementary, so the chosen vertices form an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi></semantics></math>-clique. Conversely, a clique of size <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi></semantics></math> contains exactly one vertex from each clause because no two vertices in one clause are adjacent. Its literals never conflict. Set them true and assign the remaining variables arbitrarily. Every clause is satisfied. Testing all pairs of the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>m</mi></mrow></semantics></math> vertices takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>m</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> pair checks.</p>
+<h3>HAM-CYCLE → TSP（L14 pp.23–26）</h3>
+<p>保留原顶点，补成完全图。原图中的边费用为 0，缺失的边费用为 1，预算 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mn>0</mn></mrow></semantics></math>。L14 p.24 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>y</mi><mo>→</mo><mi>v</mi><mo>→</mo><mi>w</mi><mo>→</mo><mi>z</mi><mo>→</mo><mi>u</mi></mrow></semantics></math> 全走原边，所以总费用是 0。</p>
+<p><strong>English proof.</strong> A Hamiltonian cycle of the original graph gives a tour of cost zero. Conversely, all costs are nonnegative, so a tour of cost at most zero can use only zero-cost edges, including the edge back to its start. It is therefore a Hamiltonian cycle in the original graph. Constructing the cost matrix takes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><msup><mi>n</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> time.</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s6"><h2>六、只在路线图或一句话中出现的归约</h2><p>以下是 L14 pp.4、23、28 的关系。构造提示为补充解释，课件没有逐步展开。</p>
+<ul>
+<li><strong><a href="lecture-14.html#t9">3-CNF-SAT → SUBSET-SUM</a></strong>。用十进制的不同数位分别记录变量和子句。每个变量提供“真、假”两个数，自身列都填 1，子句列记这个取值满足几个文字。每个子句另有两个只能在该列补 1、2 的数。目标数的变量列全为 1，子句列全为 4。每列最多为 6，无进位。前者强制每个变量选一个真值，后者要求每个子句至少有一个真文字，因为只能额外补 0 至 3。</li>
+<li><strong><a href="lecture-14.html#t10">VERTEX-COVER → HAM-CYCLE</a></strong>。把每条边替换成一段必须遍历的结构，把同一顶点对应的部分串成链。用 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个选择点把所选的链连成圈。每条边至少有一端被选，才可能经过对应结构的所有顶点。链接给出具体连边及证明。</li>
+<li><strong>3-CNF-SAT → HAM-CYCLE</strong>。L14 p.23 提到起点与终点。沿 p.4 的路线复合 3-CNF-SAT → CLIQUE → VERTEX-COVER → HAM-CYCLE 即可。每步保持 Yes/No，常数个多项式时间映射的复合仍是多项式时间。</li>
+</ul><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s7"><h2>七、L13 pp.23–24 的 Karp 清单</h2><p>p.23 只列题名。以下按课件原编号补充常用判定题表述，方便认题。课件没有为每个名字规定唯一的输入格式，也没有逐条证明 p.24 的箭头。</p>
+<table>
+
+<thead>
+<tr>
+<th>编号</th>
+<th>英文与中文</th>
+<th>判定题问什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CNF-SAT 合取范式可满足性</td>
+<td>能否让每个子句至少有一个真文字？</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0–1 INTEGER PROGRAMMING 0–1 整数规划</td>
+<td>是否存在只含 0、1 的向量 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> 满足给定线性约束，例如 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>=</mo><mi>b</mi></mrow></semantics></math>？</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CLIQUE 团</td>
+<td>能否找出至少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个两两相邻的点？</td>
+</tr>
+<tr>
+<td>4</td>
+<td>SET PACKING 集合打包</td>
+<td>能否从给定集合族中选出至少 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个两两不相交的集合？</td>
+</tr>
+<tr>
+<td>5</td>
+<td>VERTEX COVER 顶点覆盖</td>
+<td>能否用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个顶点覆盖每条边？</td>
+</tr>
+<tr>
+<td>6</td>
+<td>SET COVERING 集合覆盖</td>
+<td>能否选至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个给定子集，使并集等于全集？</td>
+</tr>
+<tr>
+<td>7</td>
+<td>FEEDBACK ARC SET 反馈弧集</td>
+<td>有向图能否删至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 条弧，使图不再有有向环？</td>
+</tr>
+<tr>
+<td>8</td>
+<td>FEEDBACK NODE SET 反馈顶点集</td>
+<td>有向图能否删至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个点及其关联边，使图不再有有向环？</td>
+</tr>
+<tr>
+<td>9</td>
+<td>DIRECTED HAMILTONIAN CIRCUIT 有向哈密顿回路</td>
+<td>能否按弧的方向访问每个点恰好一次并回到起点？</td>
+</tr>
+<tr>
+<td>10</td>
+<td>UNDIRECTED HAMILTONIAN CIRCUIT 无向哈密顿回路</td>
+<td>无向图中是否有访问每个点恰好一次并回到起点的圈？</td>
+</tr>
+<tr>
+<td>11</td>
+<td>3-SAT 三文字可满足性</td>
+<td>每个子句恰好三个文字时能否满足整个公式？</td>
+</tr>
+<tr>
+<td>12</td>
+<td>CHROMATIC NUMBER 色数</td>
+<td>一般图能否用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 种颜色正确着色？</td>
+</tr>
+<tr>
+<td>13</td>
+<td>CLIQUE COVER 团覆盖</td>
+<td>能否用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个团覆盖全部顶点？</td>
+</tr>
+<tr>
+<td>14</td>
+<td>EXACT COVER 精确覆盖</td>
+<td>能否选一些给定子集，使全集中的每个元素恰好被覆盖一次？</td>
+</tr>
+<tr>
+<td>15</td>
+<td>3-DIMENSIONAL MATCHING 三维匹配</td>
+<td>对三个等大的集合 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi></mrow></semantics></math> 和给定三元组集合，能否选出若干三元组，使每个元素恰好出现一次？</td>
+</tr>
+<tr>
+<td>16</td>
+<td>STEINER TREE 斯坦纳树</td>
+<td>能否用总费用至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math> 的树连接所有指定终端，允许使用其他点？</td>
+</tr>
+<tr>
+<td>17</td>
+<td>HITTING SET 击中集</td>
+<td>能否选至多 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi></semantics></math> 个元素，使每个给定集合都至少含有一个被选元素？</td>
+</tr>
+<tr>
+<td>18</td>
+<td>KNAPSACK 精确子集和</td>
+<td>能否选出若干个给定数，使其和恰好为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>？</td>
+</tr>
+<tr>
+<td>19</td>
+<td>JOB SEQUENCING 作业排序</td>
+<td>一个常用判定版给定工时、截止时间与逾期罚金，问能否在单机上排序，使逾期作业总罚金至多为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>？</td>
+</tr>
+<tr>
+<td>20</td>
+<td>PARTITION 等和划分</td>
+<td>能否把全部给定数分成和相同的两组？</td>
+</tr>
+<tr>
+<td>21</td>
+<td>MAX-CUT 最大割</td>
+<td>能否将顶点分成两侧，使跨侧边数或跨侧边权之和至少为 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi></semantics></math>？</td>
+</tr>
+</tbody>
+</table>
+<h3>p.24 的 20 条箭头</h3>
+<p>同一行右侧多个目标表示从左侧分别归约到各个目标。图中的 Satisfiability 对应清单首项，Node Cover 即 Vertex Cover，HCP 在这里指 Hamiltonian Circuit Problem。</p>
+<table>
+
+<thead>
+<tr>
+<th>起点</th>
+<th>图中直接指向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Satisfiability</td>
+<td>3-SAT、0–1 Programming、Clique</td>
+</tr>
+<tr>
+<td>3-SAT</td>
+<td>Chromatic Number</td>
+</tr>
+<tr>
+<td>Chromatic Number</td>
+<td>Clique Cover、Exact Cover</td>
+</tr>
+<tr>
+<td>Exact Cover</td>
+<td>Steiner Tree、Hitting Set、Knapsack、3D Matching</td>
+</tr>
+<tr>
+<td>Knapsack</td>
+<td>Partition、Job Sequencing</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>Max Cut</td>
+</tr>
+<tr>
+<td>Clique</td>
+<td>Set Packing、Node Cover</td>
+</tr>
+<tr>
+<td>Node Cover</td>
+<td>Feedback Node Set、Feedback Arc Set、Directed HCP、Set Covering</td>
+</tr>
+<tr>
+<td>Directed HCP</td>
+<td>Undirected HCP</td>
+</tr>
+</tbody>
+</table><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section><section id="s8"><h2>八、做题时检查四件事</h2><ol>
+<li><strong>验解。</strong> 如果题目要求证明 NP-complete，先写新问题的证书、验证方式和多项式时间界。</li>
+<li><strong>方向。</strong> 从已知 NP-complete 的 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math> 出发，给任意输入 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> 构造新问题 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math> 的实例 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math>。</li>
+<li><strong>双向。</strong> 从原题的解做出新题的解，再从新题任意一个解恢复原题的解。要否定一个候选归约，只需一个答案发生变化的反例。</li>
+<li><strong>规模。</strong> 说明生成的变量、数字位数、顶点或边数，以及构造时间，都是输入长度的多项式。</li>
+</ol>
+<p><strong>English template.</strong> A certificate for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math> consists of …. We verify it by … in polynomial time, so <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∈</mo><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi></mrow></mrow></semantics></math>. We reduce the known NP-complete problem <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math>. Given any instance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math>, construct <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> as follows. …. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi></semantics></math> is a yes-instance, …. Conversely, if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> is a yes-instance, …. The construction takes … time. Every problem in NP reduces to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi></semantics></math>, so composing its reduction with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi></semantics></math> gives a polynomial-time reduction to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math>. Thus <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>B</mi></semantics></math> is NP-hard and hence NP-complete.</p>
+<p><strong>与 Quiz 2 的联系。</strong> DOUBLE-SAT 属于 <a href="exercises.html#l17-exercise-1">L17 p.3，Exercise 1</a>。L12–14 提供的是验证和归约方法。给原公式加新变量时，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∧</mo><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo>∨</mo><mo>¬</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math> 使每个旧解恰有两种扩展，<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ϕ</mi><mo>∨</mo><mi>y</mi></mrow></semantics></math> 却会把含有变量的无解公式也变成有至少两份解的公式。</p><nav class="up"><a href="#top" class="">↑ 速查目录</a><a href="index.html" class="">总目录</a></nav></section></main></body></html>

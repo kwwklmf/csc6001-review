@@ -1,6 +1,6 @@
 # CSC6001 · 算法分析
 
-[课程目录](https://kwwklmf.github.io/csc6001-review/) · [知识点](https://kwwklmf.github.io/csc6001-review/topics.html) · [习题](https://kwwklmf.github.io/csc6001-review/exercises.html) · [2022 期末卷](https://kwwklmf.github.io/csc6001-review/final-2022.html) · [手表](https://kwwklmf.github.io/csc6001-review/?view=compact) · [离线 ZIP](https://kwwklmf.github.io/csc6001-review/csc6001-offline.zip)
+[课程目录](https://kwwklmf.github.io/csc6001-review/) · [NP 速查](https://kwwklmf.github.io/csc6001-review/np.html) · [知识点](https://kwwklmf.github.io/csc6001-review/topics.html) · [习题](https://kwwklmf.github.io/csc6001-review/exercises.html) · [2022 期末卷](https://kwwklmf.github.io/csc6001-review/final-2022.html) · [手表](https://kwwklmf.github.io/csc6001-review/?view=compact) · [离线 ZIP](https://kwwklmf.github.io/csc6001-review/csc6001-offline.zip)
 
 解压离线包后打开 `index.html`。无需本地服务器。页面不加载外部脚本、字体或公式服务。浏览器需支持 MathML。宽度不超过 360px 自动切换紧凑视图，也可在任一 HTML 地址后加 `?view=compact`。
 
@@ -12,6 +12,8 @@
 - 排版和 MathML 处理沿用并调整自同账户的 [矩阵分析复习站](https://kwwklmf.github.io/matrix-analysis-review/)。本站为个人复习资料，不代表官方解答或评分标准。
 
 ## 内容编辑
+
+`content/np.md` 为第 12–14 讲 NP 问题定义与归约速查表。八个二级标题对应站内目录与独立搜索结果。站内链接使用相对路径，离线包保留相同入口。
 
 `content/lecture-N.md` 第一行是中英文讲名。每个二级标题按“类型 | 英文名 | 中文名 | PDF 页码”书写。`### Proof` 对应折叠证明，`### Proof open` 对应默认展开。目录中的 L19.04 等序号由程序生成。
 

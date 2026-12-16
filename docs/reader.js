@@ -84,7 +84,8 @@ function reflow(){
    const th=[...table.querySelectorAll("thead th")];
    if(!th.length)continue;
    const cell=table.clientWidth/th.length;
-   if((cell<54 && [...table.querySelectorAll('td,th')].some(t=>t.textContent.trim().length>=6))
+   if((document.body.classList.contains('np') && table.clientWidth<480)
+      || (cell<54 && [...table.querySelectorAll('td,th')].some(t=>t.textContent.trim().length>=6))
       || [...table.querySelectorAll("td math,th math")].some(x=>x.getBoundingClientRect().width>cell-6)){
       table.classList.add("stacked");
       table.querySelectorAll("tbody tr").forEach(tr=>[...tr.cells].forEach((td,i)=>{

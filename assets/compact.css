@@ -110,4 +110,13 @@ ol {padding-left:1.1rem}
 .shortcuts {display:flex;gap:.22rem}
 .shortcuts a {min-width:1.6rem}
 article h2 {line-height:1.3}
+.home .choices a.np-link {padding-inline:.55em;font-size:.675rem}
+.home .choices a.np-link b {display:block}
+.np .local {grid-template-columns:repeat(2,minmax(0,1fr));gap:.29em}
+.np .local a {min-height:1.65rem;padding:.1em}
+.np table {font-size:1em;line-height:1.25}
+.np table.stacked td {padding:.17em .24em}
+.np table.stacked tr {margin-bottom:.42em}
+.np section h2 {font-size:.85rem}
+.np h3 {margin-top:.65em}
 
